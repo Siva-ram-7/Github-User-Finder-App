@@ -65,6 +65,7 @@ const LeftBar = () => {
   //search by history
 
   function searchByHistory() {
+    setSearchErr("")
     fetchUsersList(search);
   }
 
