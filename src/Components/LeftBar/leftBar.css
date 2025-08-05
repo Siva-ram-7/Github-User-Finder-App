@@ -1,0 +1,225 @@
+.leftbar-container{
+    height: 100vh;
+    width: 45%;
+    background-color: var(--color-surface);
+    border-bottom-right-radius: 40px;
+    border-top-right-radius: 40px;
+    color: white;  
+    overflow-y: hidden; 
+}
+
+
+.search-top{
+    height: 150px;
+    width: 100%;
+    /* background-color: darkgray; */
+    padding: 20px;
+
+}
+
+.search-top h1{
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.input-holder{
+    width: 100%;
+    /* background-color: orange; */
+    position: relative;
+    display: flex;
+    justify-content: space-evenly;
+}
+.input-holder input{
+    width: 80% ;
+    padding: 5px;
+    font-size: 17px;
+    outline: none;
+    border-radius: 10px;
+    border: none;
+}
+
+.input-holder button{
+    font-size: 15px;
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+
+}
+
+.search-history{
+    position: absolute;
+    top: 70px;
+    height: auto;
+    width: 100%;
+    background-color:rgb(0, 0, 0);
+}
+
+.search-history ul{
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+}
+.search-history li{
+    color: rgb(125, 125, 125);
+    padding: 5px;
+    /* border-bottom:1px solid rgb(103, 103, 103) ; */
+    transition: 0.4s;
+}
+
+.search-history li:hover{
+    /* background-color: darkgrey; */
+    color: rgb(255, 255, 255);
+}
+
+.search-history span{
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    /* background-color: rgb(251, 110, 110); */
+    color: rgb(255, 0, 0);
+    font-size: 20px;
+    padding: 5px;
+}
+
+.search-top p {
+    margin-top: 10px;
+    margin-left: 20px;
+    color: red;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.searchResults-container{
+    height: calc(100% - 200px);
+    width: 100%;
+}
+
+.searchResults-container p{
+font-size: 18px;
+text-align: center;
+padding: 10px;
+border-bottom: 1px solid rgb(102, 101, 101);
+}
+.searchResults-container ul{
+    height: 600px;
+    width: 100%;
+    padding: 20px;
+    list-style: none;
+    padding: 10px;
+    overflow-y: scroll;
+    border-top: white 4px solid;
+    border-bottom: white 4px solid;
+}
+
+.searchResults-container::-webkit-scrollbar-track {
+  background-color: var(--color-surface); 
+}
+.searchResults-container li{
+    height: 40px;
+    padding: 5px;
+    border-bottom: 1px solid rgb(173, 173, 173);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    grid-column-gap: 30px;
+    /* justify-content: space-between; */
+}
+
+.searchResults-container li:hover,.searchResults-container li:hover strong{
+    background-color: rgb(95, 94, 94);
+    /* color: var(--color-surface); */
+}
+
+.searchResults-container li img{
+    height: 30px;
+    width: 30px;
+    object-fit: contain; 
+    margin-right: 10px;
+}
+.searchResults-container strong{
+/* margin-left: 20px; */
+width: 150px;
+font-weight: 600;
+font-size: 14px;
+/* color: rgb(59, 59, 59); */
+text-align: justify;
+}
+
+.searchResults-container span{
+margin-left: 20px;
+font-size: 14px;
+color: var(--color-text);
+text-align: justify;
+}
+
+.pagination {
+height: 50px;
+width: 100%;
+background-color: rgb(33, 33, 33);
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 30px;
+
+color: var(--color-text);
+font-weight: 600;
+}
+
+
+
+.pagination span{
+    font-size: 15px;
+    padding: 5px;
+    background-color: black;
+    color: white;
+    border-radius: 10px;
+}
+
+.loader{
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.675);
+    top: 0;
+    left: 0;
+    display: grid;
+    place-content: center;
+    z-index: 99;
+}
+
+.circle{
+    height: 170px;
+    width: 170px;
+    border-radius: 85px;
+    border: 8px solid rgb(255, 255, 255);
+    border-top: 8px solid rgb(12, 93, 255);
+
+    animation: load 1s  infinite linear;
+   
+}
+
+.loader p{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 23px;
+    color: white;
+    transform: translate(-50% , -50%);
+}
+
+@keyframes load {
+    from{
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.userActive{
+    background-color: rgba(128, 128, 128, 0.44);
+}
