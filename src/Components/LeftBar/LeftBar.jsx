@@ -76,7 +76,7 @@ const LeftBar = () => {
   }
 
 
-  // handle search history visibility
+  // handle search history visibility 
 useEffect(() => {
   
   function handleSearchHistory(event) {
