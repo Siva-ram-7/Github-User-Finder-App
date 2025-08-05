@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import "./RightBar.css";
+import "./Rightbar.css";
 import { dataContext } from "../../Layout";
 const RightBar = () => {
 
