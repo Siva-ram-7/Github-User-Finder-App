@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import "./leftBar.css";
 import axios from "axios";
 import { dataContext } from "../../Layout";
@@ -74,7 +74,7 @@ const LeftBar = () => {
   function handleViewReq(user) {
     fetchSingleuser(user)
   }
-
+ 
 
   // handle search history visibility 
 useEffect(() => {
@@ -95,6 +95,17 @@ document.addEventListener("mousedown", handleSearchHistory)
   document.removeEventListener("mousedown" , handleSearchHistory)
   }
 }, [])
+
+const controlledList = useMemo(() =>list.map(function (users, index) {
+            return (
+              <li key={index + 1} onClick={()=>handleViewReq(users?.login)} className={users?.login == user?.login ? "userActive" : null}>
+                <img src={users?.avatar_url} alt="" />
+               <strong> {users?.login}</strong>
+
+                <span>{users?.url}</span>
+              </li>
+            );
+          }) , [list])
 
   return (
     <div className="leftbar-container">
@@ -142,16 +153,7 @@ document.addEventListener("mousedown", handleSearchHistory)
         
         <ul>
           {err.length !== 0 && <p className="err"> {err}</p>}
-          {list.map(function (users, index) {
-            return (
-              <li key={index + 1} onClick={()=>handleViewReq(users?.login)} className={users?.login == user?.login ? "userActive" : null}>
-                <img src={users?.avatar_url} alt="" />
-               <strong> {users?.login}</strong>
-
-                <span>{users?.url}</span>
-              </li>
-            );
-          })}
+          {controlledList}
         </ul>
 
         {list.length !== 0 && (
